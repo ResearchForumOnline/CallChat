@@ -20,7 +20,7 @@ html.callchat-client body {
   z-index: 100000;
   height: var(--cc-bar-height);
   display: grid;
-  grid-template-columns: minmax(160px, 230px) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(130px, 180px) minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 12px;
   padding: 0 12px;
@@ -47,6 +47,9 @@ html.callchat-client body {
 .cc-brand span,
 .cc-brand strong,
 .cc-brand small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   display: block;
   min-width: 0;
 }
@@ -64,12 +67,14 @@ html.callchat-client body {
 
 .cc-commands {
   display: flex;
-  justify-content: center;
+  justify-content: safe center;
+  overflow-x: auto;
   gap: 3px;
   min-width: 0;
 }
 
 .cc-command {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -112,6 +117,83 @@ html.callchat-client body {
   box-shadow: 0 0 0 3px rgba(43, 224, 184, 0.14);
 }
 
+.cc-check,
+.cc-devices button {
+  cursor: pointer;
+  color: var(--cc-ink);
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--cc-border);
+  border-radius: 8px;
+  background: #122729;
+  padding: 8px 12px;
+  min-height: 36px;
+}
+
+.cc-check,
+.cc-devices button.cc-done {
+  border-color: var(--cc-green);
+  color: var(--cc-green);
+}
+
+#callchat-command-bar :focus-visible {
+  outline: 2px solid var(--cc-blue);
+  outline-offset: -2px;
+}
+
+.cc-devices {
+  box-sizing: border-box;
+  width: min(420px, calc(100% - 28px));
+  margin: auto;
+  padding: 22px;
+  border: 1px solid var(--cc-border);
+  border-radius: 14px;
+  background: var(--cc-panel);
+  color: var(--cc-ink);
+  font: 15px/1.5 system-ui, sans-serif;
+  overflow-y: auto;
+}
+
+.cc-devices::backdrop {
+  background: rgba(0, 8, 10, 0.78);
+}
+
+.cc-devices h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.cc-device-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cc-devices button {
+  min-height: 44px;
+}
+
+.cc-device-actions button {
+  flex: 1 0 auto;
+}
+
+.cc-devices video,
+.cc-devices meter {
+  width: 100%;
+  margin-top: 16px;
+  max-height: 34vh;
+  border-radius: 8px;
+}
+
+.cc-devices [hidden] {
+  display: none;
+}
+
+.cc-devices [role="status"] {
+  min-height: 3em;
+  color: var(--cc-muted);
+}
+
 .mx_AuthPage,
 .mx_AuthBody,
 .mx_AuthPage_modal {
@@ -131,7 +213,7 @@ html.callchat-client body {
 
 @media (max-width: 760px) {
   #callchat-command-bar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     gap: 6px;
     padding: 0 8px;
   }
@@ -153,6 +235,7 @@ html.callchat-client body {
   }
 
   .cc-command {
+    box-sizing: border-box;
     min-width: 38px;
     justify-content: center;
     padding: 0 8px;

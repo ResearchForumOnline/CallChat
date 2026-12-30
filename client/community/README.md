@@ -28,5 +28,33 @@ clause.
 - `home.html` - embedded CallChat workspace.
 - `callchat-client.test.mjs` - distribution contract.
 
+## Before a call
+
+Open **Devices** in the CallChat bar and choose **Test microphone** or
+**Test camera**. The browser requests access only to the device you choose.
+Speak to check the level meter, or look at the muted camera preview. The
+check does not record media, play your voice through speakers, or send it
+to another participant. It requires HTTPS (or localhost) and a browser
+with native dialog and media capture support.
+
+**Stop check**, **Done**, switching devices, hiding the tab or leaving the
+page releases the test stream. Each check has a 30-second limit. A browser
+permission prompt may remain after cancellation. If access arrives late,
+the shell releases it immediately. This check is independent of active
+calls and does not test room membership, TURN or another person's device.
+
+## Deployment and offline tests
+
+Ship both shell files together. Serve a copy of `client-profile.community.json`
+as `client-profile.json` next to the web client entry page. Relative navigation
+links use the page's base URL. If the profile fails or takes more than 2.5
+seconds, the bar uses the public Community defaults.
+
+From the repository root run `node client/community/callchat-client.test.mjs`.
+For the optional offline lifecycle suite, make `jsdom` 26 available in the
+Node test environment and run `node --test scripts/test-callchat-shell.mjs`.
+This suite uses simulated streams and timers in isolated windows. The
+deployed client requires no new libraries.
+
 Do not commit production credentials, customer records, entitlement secrets,
 server access details or private ZMath research here.
